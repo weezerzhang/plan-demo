@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>养老现金流规划方案 · 三版对比</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --navy: #0d2240;
+    --blue: #1a4a7a;
+    --accent: #c8a84b;
+    --light: #f5f7fa;
+    --border: #d0d8e4;
+    --text: #1a2535;
+    --muted: #5a6a80;
+    --highlight: #eaf0f8;
+    --red: #c0392b;
+    --green: #1a6b3c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    color: var(--text);
+    background: #fff;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* ── PAGE LAYOUT ── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 8mm;
+    padding: 16mm 14mm 14mm;
+    background: #fff;
+    position: relative;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: avoid; }
+
+  /* ── COVER ── */
+  .cover-bar {
+    background: var(--navy);
+    height: 6px;
+    margin-bottom: 28px;
+  }
+  .cover-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .cover-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .cover-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+  .cover-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+  .client-box {
+    background: var(--highlight);
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 24px;
+  }
+  .client-box .label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .client-row {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .client-item {
+    display: flex;
+    flex-direction: column;
+  }
+  .client-item .k { font-size: 11px; color: var(--muted); }
+  .client-item .v { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .notice-box {
+    background: #fffbf0;
+    border: 1px solid #e8d89a;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #7a6020;
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0 14px;
+  }
+  .section-num {
+    width: 28px; height: 28px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .section-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+  .compare-table th {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .compare-table th.dim { text-align: left; background: #1e3a5a; }
+  .compare-table td {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .compare-table td.dim {
+    background: var(--highlight);
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 11.5px;
+  }
+  .compare-table tr:nth-child(even) td:not(.dim) { background: #fafbfd; }
+  .compare-table td.best { color: var(--green); font-weight: 600; }
+  .compare-table td.warn { color: var(--red); }
+  .compare-table td.center { text-align: center; }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .tag-green { background: #e8f5ee; color: var(--green); }
+  .tag-amber { background: #fef8e7; color: #b07800; }
+  .tag-red { background: #fdecea; color: var(--red); }
+
+  /* ── PLAN HEADER ── */
+  .plan-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .plan-number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .plan-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .plan-irr {
+    text-align: right;
+    color: var(--accent);
+  }
+  .plan-irr .irr-label { font-size: 10px; color: rgba(255,255,255,0.6); }
+  .plan-irr .irr-val { font-size: 22px; font-weight: 700; }
+
+  /* ── CONFIG BOX ── */
+  .config-row {
+    display: flex;
+    gap: 0;
+    background: var(--highlight);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .config-item {
+    flex: 1;
+    padding: 10px 14px;
+    border-right: 1px solid var(--border);
+  }
+  .config-item:last-child { border-right: none; }
+  .config-item .ck { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .config-item .cv { font-size: 13px; font-weight: 700; color: var(--navy); margin-top: 2px; }
+
+  /* ── DATA TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin-bottom: 14px;
+  }
+  .data-table thead th {
+    background: var(--navy);
+    color: #fff;
+    padding: 8px 10px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .data-table thead th.left { text-align: left; }
+  .data-table tbody tr:nth-child(even) { background: #fafbfd; }
+  .data-table tbody tr:hover { background: #eef3fb; }
+  .data-table td {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    text-align: center;
+    vertical-align: middle;
+  }
+  .data-table td.left { text-align: left; }
+  .data-table td.year { font-weight: 600; color: var(--navy); }
+  .data-table td.age { color: var(--muted); font-size: 11px; }
+  .data-table td.total { font-weight: 700; color: var(--navy); }
+  .data-table td.asset { font-weight: 600; color: var(--blue); }
+  .data-table td.withdraw { color: #1a5c3a; font-weight: 600; }
+  .data-table td.zero { color: var(--muted); font-style: italic; font-size: 11px; }
+  .data-table td.accent { background: #fffbf0; color: #8a6010; font-weight: 700; }
+  .data-table td.highlight-row { background: #e8f0f9 !important; }
+  .data-table tr.phase2 td { background: #f0f6ff; }
+
+  .stage-label {
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    margin: 10px 0 0;
+    display: inline-block;
+    border-radius: 3px;
+  }
+
+  /* ── NOTES ── */
+  .note-box {
+    background: var(--highlight);
+    border-left: 3px solid var(--blue);
+    padding: 10px 14px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.8;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 16px;
+  }
+  .note-box strong { color: var(--navy); }
+
+  /* ── FOOTER ── */
+  .disclaimer {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    font-size: 10.5px;
+    color: #8a96a6;
+    line-height: 1.9;
+  }
+  .disclaimer p { margin-bottom: 3px; }
+
+  .page-footer {
+    position: absolute;
+    bottom: 10mm;
+    left: 14mm;
+    right: 14mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 6px;
+  }
+
+  /* ── SUMMARY CARDS ── */
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .summary-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .sc-head {
+    background: var(--navy);
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .sc-body { padding: 12px; }
+  .sc-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .sc-row .sk { font-size: 10.5px; color: var(--muted); }
+  .sc-row .sv { font-size: 11px; font-weight: 600; color: var(--navy); }
+  .sc-row .sv.good { color: var(--green); }
+  .sc-row .sv.warn { color: var(--red); }
+
+  /* ── TIMELINE INDICATOR ── */
+  .timeline {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 14px 0;
+    font-size: 11px;
+  }
+  .tl-phase {
+    flex: 1;
+    text-align: center;
+    padding: 10px 8px;
+    border-radius: 4px;
+    position: relative;
+  }
+  .tl-phase + .tl-phase::before {
+    content: '→';
+    position: absolute;
+    left: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+  }
+  .tl-phase .tl-period { font-size: 12px; font-weight: 700; color: var(--navy); }
+  .tl-phase .tl-age { font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+  .tl-phase .tl-desc { font-size: 10px; color: var(--muted); }
+  .tl-blue { background: var(--highlight); }
+  .tl-green { background: #e8f5ee; }
+  .tl-amber { background: #fffbf0; }
+
+  /* ── WATERMARK ── */
+  .watermark-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Ctext transform='rotate(-25 160 100)' x='50%25' y='50%25' text-anchor='middle' font-family='-apple-system,sans-serif' font-size='13' fill='%23000' opacity='0.045'%3E%E4%BF%9D%E5%8D%95%E5%84%BF%20%C2%B7%20ciciyinlin%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* ── ADVISOR FOOTER ── */
+  .advisor-footer {
+    border-top: 1px solid var(--border);
+    padding: 12px 0 4px;
+    text-align: center;
+    margin-top: 16px;
+  }
+  .advisor-footer .brand {
+    font-size: 13px; font-weight: 700; color: #4f46e5; margin-bottom: 3px;
+  }
+  .advisor-footer .brand span {
+    color: var(--muted); font-weight: 400; margin-left: 6px; font-size: 12px;
+  }
+  .advisor-footer .disclaimer {
+    font-size: 10px; color: #9ca3af; line-height: 1.7;
+    border: none; padding: 0; background: none;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    @page { size: A4; margin: 12mm 14mm 18mm; }
+
+    /* 强制打印背景色 */
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    body { font-size: 11.5px; background: #fff; }
+
+    /* Playwright footer_template 处理页脚，HTML 内嵌版隐藏 */
+    .page-footer, .advisor-footer { display: none !important; }
+
+    /* 水印改为 fixed，自动覆盖所有页 */
+    .watermark-overlay {
+      position: fixed !important;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+    }
+
+    /* 每个 .page 不再强制 page-break-after，改为下一个 .page 前强制换页 */
+    .page {
+      margin: 0;
+      padding: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      width: 100%;
+      min-height: auto !important;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    /* 第2个起，每节前强制新页 */
+    .page + .page {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    /* 表格行不拆分 */
+    .det-table tr, .data-table tr, .compare-table tr {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    /* 表头跨页重复 */
+    .det-table thead, .data-table thead, .compare-table thead {
+      display: table-header-group;
+    }
+
+    /* 标题与内容不分离 */
+    .plan-header, .section-header, .stage-lbl, .config-row,
+    .cover-bar, .cover-eyebrow, .cover-title {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* 卡片、说明框整体不拆 */
+    .summary-cards, .summary-card, .note-box, .detail-note,
+    .client-box, .notice-box {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    a { text-decoration: none; }
+  }
+
+  @media screen {
+    body { background: #e8ecf2; padding: 20px 0; }
+    .page {
+      box-shadow: 0 2px 20px rgba(0,0,0,0.12);
+      border-radius: 4px;
+    }
+  }
+
+  .det-table {
+    width:100%; border-collapse:collapse; font-size:11.5px; margin-bottom:12px;
+  }
+  .det-table thead th {
+    background:var(--navy); color:#fff; padding:7px 9px;
+    text-align:center; font-size:11px; font-weight:600; white-space:nowrap;
+  }
+  .det-table tbody tr:nth-child(even) { background:#fafbfd; }
+  .det-table td { padding:6px 9px; border:1px solid var(--border); text-align:center; }
+  .det-table td.year { font-weight:700; color:var(--navy); text-align:left; }
+  .det-table td.age { color:var(--muted); font-size:11px; }
+  .det-table td.take { color:#1a6b3c; font-weight:600; }
+  .det-table td.tot { font-weight:700; color:var(--navy); background:#f0f4ff; }
+  .det-table td.bal { color:var(--blue); }
+  .det-table td.bal-end { color:var(--red); font-weight:700; }
+  .det-table td.asset { font-weight:700; color:var(--blue); background:#f5f7ff; }
+  .det-table td.zero { color:#bbb; font-style:italic; }
+  .det-table tr.start-row td { background:#e8f5ee !important; }
+  .det-table tr.end-row td { background:#fdecea !important; }
+  .det-table tr.phase2 td { background:#f0f4ff; }
+  .stage-lbl { display:inline-block; background:var(--accent); color:var(--navy);
+    font-size:10px; font-weight:700; letter-spacing:1px; padding:3px 10px;
+    border-radius:3px; margin:10px 0 5px; }
+  .detail-note { background:var(--highlight); border-left:3px solid var(--accent);
+    padding:8px 12px; font-size:11px; color:var(--muted); line-height:1.8;
+    border-radius:0 4px 4px 0; margin-bottom:10px; }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════ PAGE 1: COVER + OVERVIEW ══════════════ -->
+<div class="page">
+  <div class="cover-bar"></div>
+
+  <div class="cover-eyebrow">养老规划 · 三版方案演示</div>
+  <div class="cover-title">养老现金流规划方案</div>
+  <div class="cover-sub">基于太保长相伴精英版 · 三版配置演示比较</div>
+
+  <div class="client-box">
+    <div class="label">客户基本信息</div>
+    <div class="client-row">
+      <div class="client-item"><span class="k">性别</span><span class="v">女性</span></div>
+      <div class="client-item"><span class="k">当前年龄</span><span class="v">49岁</span></div>
+      <div class="client-item"><span class="k">太保精英版保费</span><span class="v">60万×5年 共300万</span></div>
+      <div class="client-item"><span class="k">缴费状态</span><span class="v" style="font-size:12px;font-weight:400;color:var(--muted)">缴费期2023–2027年，剩余保费已额外备妥</span></div>
+      <div class="client-item"><span class="k">备注</span><span class="v" style="font-size:12px;font-weight:400;color:var(--muted)">太保长相伴精英版购入于2023年</span></div>
+    </div>
+  </div>
+
+  <div class="notice-box">
+    📋 <strong>方案背景：</strong>三版方案均以客户另备 <strong>150万备用资金</strong> 覆盖空窗期（2026–2029年），同期追加一款配搭产品（300万），
+    以实现从 <strong>53岁起每年稳定到手30万</strong> 的现金流目标。
+  </div>
+
+  <div class="section-header">
+    <div style="width:4px;height:28px;background:var(--accent);border-radius:2px;"></div>
+    <div>
+      <div class="section-title">三版方案核心对比</div>
+      <div class="section-sub">相同现金流目标，不同产品策略与风险特征</div>
+    </div>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th class="dim" style="width:22%">对比维度</th>
+        <th style="width:26%">方案一<br><small style="font-weight:400;opacity:0.8">中英悦活年金C款</small></th>
+        <th style="width:26%">方案二<br><small style="font-weight:400;opacity:0.8">永明万年青·星河尊享</small></th>
+        <th style="width:26%">方案三<br><small style="font-weight:400;opacity:0.8">太保鑫安逸（港险）</small></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="dim">配搭产品</td>
+        <td class="center">中英悦活年金C款<br><small style="color:var(--muted)">国内 / 趸交</small></td>
+        <td class="center">永明万年青·星河尊享<br><small style="color:var(--muted)">港险 / 预交</small></td>
+        <td class="center">太保鑫安逸<br><small style="color:var(--muted)">港险 / 3年缴</small></td>
+      </tr>
+      <tr>
+        <td class="dim">追加投入</td>
+        <td class="center">300万趸交</td>
+        <td class="center">300万预交</td>
+        <td class="center">300万（3年缴）</td>
+      </tr>
+      <tr>
+        <td class="dim">配搭产品 IRR</td>
+        <td class="center warn">~2.0%</td>
+        <td class="center best">~6.5%</td>
+        <td class="center">~3.0%</td>
+      </tr>
+      <tr>
+        <td class="dim">开始提款年龄</td>
+        <td class="center">53岁（2030年）</td>
+        <td class="center">53岁（2030年）</td>
+        <td class="center">53岁（2030年）</td>
+      </tr>
+      <tr>
+        <td class="dim">年度现金流</td>
+        <td class="center total">30万 / 年</td>
+        <td class="center total">30万 / 年</td>
+        <td class="center total">30万 / 年</td>
+      </tr>
+      <tr>
+        <td class="dim">账户增值性</td>
+        <td>年金账户不动<br>太保账户消耗</td>
+        <td class="best">两个账户均持续增值<br><small>越取越多</small></td>
+        <td>两账户均逐年消耗<br><small>合同到期清零</small></td>
+      </tr>
+      <tr>
+        <td class="dim">太保账户归零</td>
+        <td class="warn center">70岁归零</td>
+        <td class="best center">不归零<br><small>80岁余约430万</small></td>
+        <td class="center">92岁归零<br><small>港险78岁结束</small></td>
+      </tr>
+      <tr>
+        <td class="dim">至归零累计提取</td>
+        <td class="center">~683万</td>
+        <td class="best center">持续增值<br>不设终点</td>
+        <td class="center">~1,213万</td>
+      </tr>
+      <tr>
+        <td class="dim">适合偏好</td>
+        <td><span class="tag tag-amber">保守稳健</span></td>
+        <td><span class="tag tag-green">追求增值</span></td>
+        <td><span class="tag tag-amber">固定期规划</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="summary-cards">
+    <div class="summary-card">
+      <div class="sc-head">方案一 · 结论摘要</div>
+      <div class="sc-body">
+        <div class="sc-row"><span class="sk">联动期</span><span class="sv">53–70岁（18年）</span></div>
+        <div class="sc-row"><span class="sk">太保归零</span><span class="sv warn">70岁</span></div>
+        <div class="sc-row"><span class="sk">归零后收入</span><span class="sv">年金6万/年永续</span></div>
+        <div class="sc-row"><span class="sk">年金本金</span><span class="sv good">300万永久不动</span></div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="sc-head">方案二 · 结论摘要</div>
+      <div class="sc-body">
+        <div class="sc-row"><span class="sk">持续时间</span><span class="sv good">终身（不归零）</span></div>
+        <div class="sc-row"><span class="sk">80岁合计资产</span><span class="sv good">~1,206万</span></div>
+        <div class="sc-row"><span class="sk">港险IRR</span><span class="sv good">~6.5%</span></div>
+        <div class="sc-row"><span class="sk">风险提示</span><span class="sv warn">含非保证红利</span></div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="sc-head">方案三 · 结论摘要</div>
+      <div class="sc-body">
+        <div class="sc-row"><span class="sk">港险合同期</span><span class="sv">2026–2055（30年）</span></div>
+        <div class="sc-row"><span class="sk">太保独撑期</span><span class="sv">79–92岁（14年）</span></div>
+        <div class="sc-row"><span class="sk">两产品合计提取</span><span class="sv good">~1,213万</span></div>
+        <div class="sc-row"><span class="sk">归零年龄</span><span class="sv">92岁</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="advisor-footer">
+    <div class="brand">保单儿<span>微信：ciciyinlin</span></div>
+    <div class="disclaimer">以上数据来源于各保司官方计划书，非保证收益仅供参考，实际收益以保司公布为准。</div>
+  </div>
+  <div class="watermark-overlay"></div>
+  <div class="page-footer">
+    <span>养老现金流规划方案 · 三版对比演示</span>
+    <span>第 1 页 / 共 7 页</span>
+  </div>
+</div>
+
+
+<!-- ══════════════ PAGE 2: 方案一 ══════════════ -->
+<div class="page">
+  <div class="plan-header">
+    <div>
+      <div class="plan-number">方案一</div>
+      <div class="plan-name">中英悦活年金C款<br>+ 太保长相伴精英版</div>
+    </div>
+    <div class="plan-irr">
+      <div class="irr-label">年金 IRR</div>
+      <div class="irr-val">~2.0%</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.6);margin-top:4px">本金永续不动</div>
+    </div>
+  </div>
+  <div class="config-row">
+    <div class="config-item"><div class="ck">太保精英版</div><div class="cv">60万×5年 共300万<br><small style="color:var(--muted);font-weight:400">2023–2027年缴，余款已备妥</small></div></div>
+    <div class="config-item"><div class="ck">中英悦活年金</div><div class="cv">300万趸交（2026年）</div></div>
+    <div class="config-item"><div class="ck">备用资金</div><div class="cv">150万（空窗期覆盖）</div></div>
+    <div class="config-item"><div class="ck">合计投入</div><div class="cv">750万</div></div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-phase tl-blue">
+      <div class="tl-age">2026–2029</div>
+      <div class="tl-period">空窗期</div>
+      <div class="tl-desc">49–52岁<br>150万备用金覆盖</div>
+    </div>
+    <div class="tl-phase tl-green" style="flex:2">
+      <div class="tl-age">2030–2050</div>
+      <div class="tl-period">联动提款期</div>
+      <div class="tl-desc">53–73岁 · 年金+太保=30万/年</div>
+    </div>
+    <div class="tl-phase tl-amber">
+      <div class="tl-age">2051起</div>
+      <div class="tl-period">年金永续期</div>
+      <div class="tl-desc">74岁+ · 年金6万/年<br>300万本金不动</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th class="left" style="width:52px">年份</th>
+        <th style="width:44px">年龄</th>
+        <th>中英年金<br>领取</th>
+        <th>太保<br>减保</th>
+        <th><strong>年度合计</strong></th>
+        <th>中英账户<br>价值</th>
+        <th>太保账户<br>余额</th>
+        <th><strong>合计资产</strong></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="year left">2026</td><td class="age">49岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td>18.2万</td><td>119.6万</td><td class="asset">137.8万</td></tr>
+      <tr><td class="year left">2027</td><td class="age">50岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td>114.6万</td><td>175.2万</td><td class="asset">289.8万</td></tr>
+      <tr><td class="year left">2028</td><td class="age">51岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td>220.2万</td><td>231.9万</td><td class="asset">452.1万</td></tr>
+      <tr><td class="year left">2029</td><td class="age">52岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td>239.5万</td><td>290.2万</td><td class="asset">529.7万</td></tr>
+      <tr style="background:#e8f5ee!important">
+        <td class="year left">2030</td><td class="age">53岁</td><td class="withdraw">19.2万</td><td class="withdraw">10万</td><td class="total">29.2万</td><td>300万</td><td>340.0万</td><td class="asset">640.0万</td>
+      </tr>
+      <tr><td class="year left">2031</td><td class="age">54岁</td><td class="withdraw">6万</td><td class="withdraw">24万</td><td class="total">30万</td><td>300万</td><td>327.7万</td><td class="asset">627.7万</td></tr>
+      <tr><td class="year left">2035</td><td class="age">58岁</td><td class="withdraw">6万</td><td class="withdraw">24万</td><td class="total">30万</td><td>300万</td><td>288.4万</td><td class="asset">588.4万</td></tr>
+      <tr><td class="year left">2040</td><td class="age">63岁</td><td class="withdraw">6万</td><td class="withdraw">24万</td><td class="total">30万</td><td>300万</td><td>234.5万</td><td class="asset">534.5万</td></tr>
+      <tr><td class="year left">2045</td><td class="age">68岁</td><td class="withdraw">6万</td><td class="withdraw">24万</td><td class="total">30万</td><td>300万</td><td>173.9万</td><td class="asset">473.9万</td></tr>
+      <tr style="background:#fdecea!important">
+        <td class="year left">2050</td><td class="age">73岁</td><td class="withdraw">6万</td><td class="withdraw">19.2万</td><td class="total">25.2万</td><td>300万</td><td style="color:var(--red);font-weight:700">0（归零）</td><td class="asset">300万</td>
+      </tr>
+      <tr><td class="year left">2051+</td><td class="age">74岁+</td><td class="withdraw">6万</td><td class="zero">—</td><td class="total">6万</td><td style="color:var(--green);font-weight:700">300万永续</td><td class="zero">—</td><td class="asset">300万</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>方案要点：</strong>中英悦活年金C款以 300万趸交，CV长期维持约300万不动，年金6万/年为保证型永续收益。
+    太保精英版从53岁起减保，70岁账户归零，累计提取约 <strong>485万</strong>。
+    太保归零后，中英年金继续每年6万保障基本收入，300万本金作为身后资产传承。
+  </div>
+
+  <div class="advisor-footer">
+    <div class="brand">保单儿<span>微信：ciciyinlin</span></div>
+    <div class="disclaimer">以上数据来源于各保司官方计划书，非保证收益仅供参考，实际收益以保司公布为准。</div>
+  </div>
+  <div class="watermark-overlay"></div>
+  <div class="page-footer">
+    <span>养老现金流规划方案 · 三版对比演示</span>
+    <span>第 2 页 / 共 7 页</span>
+  </div>
+</div>
+
+
+<!-- ══════════════ PAGE 3: 方案二 ══════════════ -->
+<div class="page">
+  <div class="plan-header">
+    <div>
+      <div class="plan-number">方案二</div>
+      <div class="plan-name">永明万年青·星河尊享计划2（港险）<br>+ 太保长相伴精英版</div>
+    </div>
+    <div class="plan-irr">
+      <div class="irr-label">港险 IRR</div>
+      <div class="irr-val">~6.5%</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.6);margin-top:4px">账户持续增值</div>
+    </div>
+  </div>
+  <div class="config-row">
+    <div class="config-item"><div class="ck">太保精英版</div><div class="cv">60万×5年 共300万<br><small style="color:var(--muted);font-weight:400">2023–2027年缴，余款已备妥</small></div></div>
+    <div class="config-item"><div class="ck">永明万年青</div><div class="cv">300万预交（孩子9岁 · 2026年）</div></div>
+    <div class="config-item"><div class="ck">备用资金</div><div class="cv">150万（空窗期覆盖）</div></div>
+    <div class="config-item"><div class="ck">合计投入</div><div class="cv">750万</div></div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-phase tl-blue">
+      <div class="tl-age">2026–2029</div>
+      <div class="tl-period">空窗期</div>
+      <div class="tl-desc">49–52岁<br>备用金覆盖</div>
+    </div>
+    <div class="tl-phase tl-green" style="flex:3">
+      <div class="tl-age">2030起 · 无限期</div>
+      <div class="tl-period">联动提款 · 持续增值</div>
+      <div class="tl-desc">53岁起 · 港险20万 + 太保10万 = 30万/年 · 两账户均持续增长</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th class="left" style="width:52px">年份</th>
+        <th style="width:44px">年龄</th>
+        <th>孩子<br>年龄</th>
+        <th>港险<br>提取</th>
+        <th>太保<br>提取</th>
+        <th><strong>年度合计</strong></th>
+        <th>港险账户<br>余额</th>
+        <th>太保账户<br>余额</th>
+        <th><strong>合计资产</strong></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="year left">2026</td><td class="age">49岁</td><td class="age">10岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td>18.2万</td><td>119.6万</td><td class="asset">137.8万</td></tr>
+      <tr><td class="year left">2027</td><td class="age">50岁</td><td class="age">11岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td>114.6万</td><td>175.2万</td><td class="asset">289.8万</td></tr>
+      <tr><td class="year left">2028</td><td class="age">51岁</td><td class="age">12岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td>220.2万</td><td>231.9万</td><td class="asset">452.1万</td></tr>
+      <tr><td class="year left">2029</td><td class="age">52岁</td><td class="age">13岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td>239.5万</td><td>290.2万</td><td class="asset">529.7万</td></tr>
+      <tr style="background:#e8f5ee!important">
+        <td class="year left">2030</td><td class="age">53岁</td><td class="age">14岁</td><td class="withdraw">20万</td><td class="withdraw">10万</td><td class="total">30万</td><td>244.8万</td><td>338.0万</td><td class="asset">582.8万</td>
+      </tr>
+      <tr><td class="year left">2031</td><td class="age">54岁</td><td class="age">15岁</td><td class="withdraw">20万</td><td class="withdraw">10万</td><td class="total">30万</td><td>269.0万</td><td>337.7万</td><td class="asset">606.7万</td></tr>
+      <tr><td class="year left">2035</td><td class="age">58岁</td><td class="age">19岁</td><td class="withdraw">20万</td><td class="withdraw">10万</td><td class="total">30万</td><td>305.1万</td><td>336.5万</td><td class="asset">641.6万</td></tr>
+      <tr><td class="year left">2040</td><td class="age">63岁</td><td class="age">24岁</td><td class="withdraw">20万</td><td class="withdraw">10万</td><td class="total">30万</td><td>336.7万</td><td>334.8万</td><td class="asset">671.5万</td></tr>
+      <tr><td class="year left">2045</td><td class="age">68岁</td><td class="age">29岁</td><td class="withdraw">20万</td><td class="withdraw">10万</td><td class="total">30万</td><td>425.9万</td><td>332.8万</td><td class="asset">758.7万</td></tr>
+      <tr><td class="year left">2050</td><td class="age">73岁</td><td class="age">34岁</td><td class="withdraw">20万</td><td class="withdraw">10万</td><td class="total">30万</td><td>491.8万</td><td>330.3万</td><td class="asset">822.1万</td></tr>
+      <tr><td class="year left">2055</td><td class="age">78岁</td><td class="age">39岁</td><td class="withdraw">20万</td><td class="withdraw">10万</td><td class="total">30万</td><td>630.0万</td><td>327.4万</td><td class="asset">957.4万</td></tr>
+      <tr style="background:#e8f5ee!important">
+        <td class="year left">2060</td><td class="age">83岁</td><td class="age">44岁</td><td class="withdraw">20万</td><td class="withdraw">10万</td><td class="total">30万</td><td style="color:var(--green);font-weight:700">775.9万</td><td style="color:var(--green);font-weight:700">429.9万</td><td class="asset" style="color:var(--green)">1,205.8万</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>方案要点：</strong>永明万年青港险 IRR 约6.5%，账户在持续取款的同时仍然增值——年取20万，30年后账户从244万涨至<strong>776万</strong>。
+    太保精英版每年仅取10万，账户同样缓慢增长，80岁仍余约430万。
+    两产品合计资产83岁时超过 <strong>1,200万</strong>，是三版方案中资产增值最强的选项。
+    ⚠ 港险账户价值含非保证红利，实际收益以保司每年公布为准。
+  </div>
+
+  <div class="advisor-footer">
+    <div class="brand">保单儿<span>微信：ciciyinlin</span></div>
+    <div class="disclaimer">以上数据来源于各保司官方计划书，非保证收益仅供参考，实际收益以保司公布为准。</div>
+  </div>
+  <div class="watermark-overlay"></div>
+  <div class="page-footer">
+    <span>养老现金流规划方案 · 三版对比演示</span>
+    <span>第 3 页 / 共 7 页</span>
+  </div>
+</div>
+
+
+<!-- ══════════════ PAGE 4: 方案三 ══════════════ -->
+<div class="page">
+  <div class="plan-header">
+    <div>
+      <div class="plan-number">方案三</div>
+      <div class="plan-name">太保鑫安逸储蓄保险计划（港险）<br>+ 太保长相伴精英版</div>
+    </div>
+    <div class="plan-irr">
+      <div class="irr-label">港险 IRR</div>
+      <div class="irr-val">~3.0%</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.6);margin-top:4px">合同30年 · 保证收益</div>
+    </div>
+  </div>
+  <div class="config-row">
+    <div class="config-item"><div class="ck">太保精英版</div><div class="cv">60万×5年 共300万<br><small style="color:var(--muted);font-weight:400">2023–2027年缴，余款已备妥</small></div></div>
+    <div class="config-item"><div class="ck">太保鑫安逸（港险）</div><div class="cv">300万（3年缴 · 2026–2028）</div></div>
+    <div class="config-item"><div class="ck">港险合同期限</div><div class="cv">30年（2026–2055年）</div></div>
+    <div class="config-item"><div class="ck">合计投入</div><div class="cv">750万</div></div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-phase tl-blue">
+      <div class="tl-age">2026–2029</div>
+      <div class="tl-period">空窗期</div>
+      <div class="tl-desc">49–52岁</div>
+    </div>
+    <div class="tl-phase tl-green" style="flex:2">
+      <div class="tl-age">2030–2055</div>
+      <div class="tl-period">两产品联动</div>
+      <div class="tl-desc">53–78岁 · 港险18万+太保12万=30万</div>
+    </div>
+    <div class="tl-phase tl-amber" style="flex:1.5">
+      <div class="tl-age">2056–2069</div>
+      <div class="tl-period">太保独撑</div>
+      <div class="tl-desc">79–92岁 · 太保30万/年</div>
+    </div>
+  </div>
+
+  <div class="stage-label">阶段一：两产品联动期（2026–2055 · 53–78岁）</div>
+  <table class="data-table" style="margin-top:6px">
+    <thead>
+      <tr>
+        <th class="left" style="width:52px">年份</th>
+        <th style="width:44px">年龄</th>
+        <th>港险<br>提取</th>
+        <th>太保<br>提取</th>
+        <th><strong>年度合计</strong></th>
+        <th>港险账户<br>余额</th>
+        <th>太保账户<br>余额</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="year left">2026</td><td class="age">49岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td>32.2万</td><td>119.6万</td></tr>
+      <tr><td class="year left">2027</td><td class="age">50岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td>93.9万</td><td>175.2万</td></tr>
+      <tr><td class="year left">2028</td><td class="age">51岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td>196.1万</td><td>231.9万</td></tr>
+      <tr><td class="year left">2029</td><td class="age">52岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td>219.5万</td><td>290.2万</td></tr>
+      <tr style="background:#e8f5ee!important">
+        <td class="year left">2030</td><td class="age">53岁</td><td class="withdraw">18万</td><td class="withdraw">12万</td><td class="total">30万</td><td>226.4万</td><td>338.0万</td>
+      </tr>
+      <tr><td class="year left">2031</td><td class="age">54岁</td><td class="withdraw">18万</td><td class="withdraw">12万</td><td class="total">30万</td><td>259.9万</td><td>337.7万</td></tr>
+      <tr><td class="year left">2035</td><td class="age">58岁</td><td class="withdraw">18万</td><td class="withdraw">12万</td><td class="total">30万</td><td>260.5万</td><td>336.5万</td></tr>
+      <tr><td class="year left">2040</td><td class="age">63岁</td><td class="withdraw">18万</td><td class="withdraw">12万</td><td class="total">30万</td><td>213.4万</td><td>334.8万</td></tr>
+      <tr><td class="year left">2045</td><td class="age">68岁</td><td class="withdraw">18万</td><td class="withdraw">12万</td><td class="total">30万</td><td>157.7万</td><td>332.8万</td></tr>
+      <tr><td class="year left">2050</td><td class="age">73岁</td><td class="withdraw">18万</td><td class="withdraw">12万</td><td class="total">30万</td><td>92.7万</td><td>330.3万</td></tr>
+      <tr style="background:#fffbf0!important">
+        <td class="year left">2055</td><td class="age">78岁</td><td class="accent">18万+15.2万</td><td class="withdraw">12万</td><td class="total" style="color:var(--accent)">45.2万</td><td style="color:var(--red);font-weight:700">0（终止）</td><td>327.4万</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="stage-label" style="margin-top:14px">阶段二：太保独撑期（2056–2069 · 79–92岁）</div>
+  <table class="data-table" style="margin-top:6px;margin-bottom:14px">
+    <thead>
+      <tr>
+        <th class="left" style="width:52px">年份</th>
+        <th style="width:44px">年龄</th>
+        <th>港险提取</th>
+        <th>太保提取</th>
+        <th><strong>年度合计</strong></th>
+        <th><strong>太保账户余额</strong></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="phase2"><td class="year left">2056</td><td class="age">79岁</td><td class="zero">—</td><td class="withdraw">30万</td><td class="total">30万</td><td>308.8万</td></tr>
+      <tr class="phase2"><td class="year left">2057</td><td class="age">80岁</td><td class="zero">—</td><td class="withdraw">30万</td><td class="total">30万</td><td>289.5万</td></tr>
+      <tr class="phase2"><td class="year left">2060</td><td class="age">83岁</td><td class="zero">—</td><td class="withdraw">30万</td><td class="total">30万</td><td>227.5万</td></tr>
+      <tr class="phase2"><td class="year left">2065</td><td class="age">88岁</td><td class="zero">—</td><td class="withdraw">30万</td><td class="total">30万</td><td>109.0万</td></tr>
+      <tr style="background:#fdecea!important">
+        <td class="year left">2069</td><td class="age">92岁</td><td class="zero">—</td><td class="withdraw">28.6万</td><td class="total">28.6万</td><td style="color:var(--red);font-weight:700">0（归零）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>方案要点：</strong>太保鑫安逸30年定期合同（2026–2055），提款期26年共取出 <strong>483万</strong>（含15.2万满期金）。
+    国内太保精英版联动期每年取12万，账户维持稳定约327–338万；港险到期后切换30万/年独立支撑，
+    可延续至 <strong>92岁</strong>，两产品合计提取约 <strong>1,213万</strong>。
+    整体方案规划期限最长（53–92岁共39年稳定现金流），适合明确规划期的客户。
+  </div>
+
+  <hr style="border:none;border-top:1px solid var(--border);margin:14px 0 10px">
+  <div class="disclaimer">
+    <p>📌 <strong>数据说明：</strong>本演示基于各保险公司官方计划书数据，仅供参考。</p>
+    <p>① 港险产品（方案二/三）计划书原始数据以美元计价，演示按人民币等额呈现，未做汇率换算；实际金额随汇率波动。</p>
+    <p>② 太保精英版减保提领数据采用比例份额法测算，以保单实际每份现金价值为基础。</p>
+    <p>③ 方案二（永明万年青）账户价值包含非保证分红，实际收益以保司每年公布红利率为准，可能高于或低于演示值。</p>
+    <p>④ 本文件仅为规划演示，不构成正式投保建议，具体投保请咨询专业顾问。</p>
+  </div>
+
+  <div class="watermark-overlay"></div>
+  <div class="page-footer">
+    <span>养老现金流规划方案 · 三版对比演示</span>
+    <span>第 4 页 / 共 7 页</span>
+  </div>
+</div>
+
+
+<div class="page">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border)">
+    <div style="width:4px;height:24px;background:var(--accent);border-radius:2px"></div>
+    <div>
+      <div style="font-size:15px;font-weight:700;color:var(--navy);font-family:'Noto Serif SC',serif">方案一 · 完整逐年数据｜中英年金 + 太保精英版</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:1px">完整逐年数据 · 含年度提取额与账户余额</div>
+    </div>
+  </div>
+  <div class="detail-note">★ 绿色行为提款开始年（53岁），红色行为太保归零年（73岁）。太保归零后，中英年金每年6万永续，300万本金不动作为托底资产。</div><table class="det-table"><thead><tr><th style="text-align:left">年份</th><th>年龄</th><th>中英年金领取</th><th>太保减保</th><th>年度合计</th><th>中英账户</th><th>太保余额</th><th>合计资产</th></tr></thead><tbody><tr class=""><td class="year">2026</td><td class="age">49岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td class="bal">300万</td><td class="bal">119.6万</td><td class="asset">419.6万</td></tr><tr class=""><td class="year">2027</td><td class="age">50岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td class="bal">300万</td><td class="bal">175.2万</td><td class="asset">475.2万</td></tr><tr class=""><td class="year">2028</td><td class="age">51岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td class="bal">300万</td><td class="bal">231.9万</td><td class="asset">531.9万</td></tr><tr class=""><td class="year">2029</td><td class="age">52岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td class="bal">300万</td><td class="bal">290.2万</td><td class="asset">590.2万</td></tr><tr class="start-row"><td class="year">2030</td><td class="age">53岁</td><td class="take">19.2万</td><td class="take">10万</td><td class="tot">29.2万</td><td class="bal">300万</td><td class="bal">340万</td><td class="asset">640万</td></tr><tr class=""><td class="year">2031</td><td class="age">54岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">327.8万</td><td class="asset">627.8万</td></tr><tr class=""><td class="year">2032</td><td class="age">55岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">315.2万</td><td class="asset">615.2万</td></tr><tr class=""><td class="year">2033</td><td class="age">56岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">302.1万</td><td class="asset">602.1万</td></tr><tr class=""><td class="year">2034</td><td class="age">57岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">288.6万</td><td class="asset">588.6万</td></tr><tr class=""><td class="year">2035</td><td class="age">58岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">274.6万</td><td class="asset">574.6万</td></tr><tr class=""><td class="year">2036</td><td class="age">59岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">260.1万</td><td class="asset">560.1万</td></tr><tr class=""><td class="year">2037</td><td class="age">60岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">245.1万</td><td class="asset">545.1万</td></tr><tr class=""><td class="year">2038</td><td class="age">61岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">229.6万</td><td class="asset">529.6万</td></tr><tr class=""><td class="year">2039</td><td class="age">62岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">213.6万</td><td class="asset">513.6万</td></tr><tr class=""><td class="year">2040</td><td class="age">63岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">197万</td><td class="asset">497万</td></tr><tr class=""><td class="year">2041</td><td class="age">64岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">179.8万</td><td class="asset">479.8万</td></tr><tr class=""><td class="year">2042</td><td class="age">65岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">162万</td><td class="asset">462万</td></tr><tr class=""><td class="year">2043</td><td class="age">66岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">143.6万</td><td class="asset">443.6万</td></tr><tr class=""><td class="year">2044</td><td class="age">67岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">124.6万</td><td class="asset">424.6万</td></tr><tr class=""><td class="year">2045</td><td class="age">68岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">104.9万</td><td class="asset">404.9万</td></tr><tr class=""><td class="year">2046</td><td class="age">69岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">84.5万</td><td class="asset">384.5万</td></tr><tr class=""><td class="year">2047</td><td class="age">70岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">63.4万</td><td class="asset">363.4万</td></tr><tr class=""><td class="year">2048</td><td class="age">71岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">41.6万</td><td class="asset">341.6万</td></tr><tr class=""><td class="year">2049</td><td class="age">72岁</td><td class="take">6万</td><td class="take">24万</td><td class="tot">30万</td><td class="bal">300万</td><td class="bal">19万</td><td class="asset">319万</td></tr><tr class="end-row"><td class="year">2050</td><td class="age">73岁</td><td class="take">6万</td><td class="take">19.7万</td><td class="tot">25.7万</td><td class="bal">300万</td><td class="bal-end">0万</td><td class="asset">300万</td></tr><tr class=""><td class="year">2051+</td><td class="age">74+岁</td><td class="take">6万</td><td class="zero">—</td><td class="tot">6万</td><td class="bal">300万</td><td class="bal">0万</td><td class="asset">300万</td></tr></tbody></table>
+  <div class="advisor-footer">
+    <div class="brand">保单儿<span>微信：ciciyinlin</span></div>
+    <div class="disclaimer">数据来源：各保司官方计划书；太保精英版减保按比例份额法测算；非保证收益仅供参考。</div>
+  </div>
+  <div class="watermark-overlay"></div>
+  <div class="page-footer">
+    <span>养老现金流规划方案 · 三版对比演示</span>
+    <span>第 5 页 / 共 7 页</span>
+  </div>
+</div>
+
+<div class="page">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border)">
+    <div style="width:4px;height:24px;background:var(--accent);border-radius:2px"></div>
+    <div>
+      <div style="font-size:15px;font-weight:700;color:var(--navy);font-family:'Noto Serif SC',serif">方案二 · 完整逐年数据｜永明万年青·星河尊享 + 太保精英版</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:1px">完整逐年数据 · 含年度提取额与账户余额</div>
+    </div>
+  </div>
+  <div class="detail-note">★ 绿色行为提款开始年（53岁）。港险账户持续增值，83岁账户超775万；太保账户缓慢增长，83岁余432万；两者合计超1,200万。港险含非保证红利，实际以保司公布为准。</div><table class="det-table"><thead><tr><th style="text-align:left">年份</th><th>年龄</th><th>孩子年龄</th><th>港险提取</th><th>太保提取</th><th>年度合计</th><th>港险账户余额</th><th>太保账户余额</th><th>合计资产</th></tr></thead><tbody><tr class=""><td class="year">2026</td><td class="age">49岁</td><td class="age">10岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td class="bal">18.2万</td><td class="bal">119.6万</td><td class="asset">137.8万</td></tr><tr class=""><td class="year">2027</td><td class="age">50岁</td><td class="age">11岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td class="bal">114.6万</td><td class="bal">175.2万</td><td class="asset">289.8万</td></tr><tr class=""><td class="year">2028</td><td class="age">51岁</td><td class="age">12岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td class="bal">220.2万</td><td class="bal">231.9万</td><td class="asset">452.1万</td></tr><tr class=""><td class="year">2029</td><td class="age">52岁</td><td class="age">13岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td class="bal">239.5万</td><td class="bal">290.2万</td><td class="asset">529.7万</td></tr><tr class="start-row"><td class="year">2030</td><td class="age">53岁</td><td class="age">14岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">244.8万</td><td class="bal">340万</td><td class="asset">584.8万</td></tr><tr class=""><td class="year">2031</td><td class="age">54岁</td><td class="age">15岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">269万</td><td class="bal">341.8万</td><td class="asset">610.8万</td></tr><tr class=""><td class="year">2032</td><td class="age">55岁</td><td class="age">16岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">276.3万</td><td class="bal">343.7万</td><td class="asset">620万</td></tr><tr class=""><td class="year">2033</td><td class="age">56岁</td><td class="age">17岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">282.4万</td><td class="bal">345.6万</td><td class="asset">628万</td></tr><tr class=""><td class="year">2034</td><td class="age">57岁</td><td class="age">18岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">289.6万</td><td class="bal">347.6万</td><td class="asset">637.2万</td></tr><tr class=""><td class="year">2035</td><td class="age">58岁</td><td class="age">19岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">305.1万</td><td class="bal">349.7万</td><td class="asset">654.8万</td></tr><tr class=""><td class="year">2036</td><td class="age">59岁</td><td class="age">20岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">299.2万</td><td class="bal">351.8万</td><td class="asset">651万</td></tr><tr class=""><td class="year">2037</td><td class="age">60岁</td><td class="age">21岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">293.2万</td><td class="bal">354万</td><td class="asset">647.2万</td></tr><tr class=""><td class="year">2038</td><td class="age">61岁</td><td class="age">22岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">335.7万</td><td class="bal">356.3万</td><td class="asset">692万</td></tr><tr class=""><td class="year">2039</td><td class="age">62岁</td><td class="age">23岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">336.2万</td><td class="bal">358.7万</td><td class="asset">694.9万</td></tr><tr class=""><td class="year">2040</td><td class="age">63岁</td><td class="age">24岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">336.7万</td><td class="bal">361.1万</td><td class="asset">697.8万</td></tr><tr class=""><td class="year">2041</td><td class="age">64岁</td><td class="age">25岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">343.2万</td><td class="bal">363.6万</td><td class="asset">706.8万</td></tr><tr class=""><td class="year">2042</td><td class="age">65岁</td><td class="age">26岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">351万</td><td class="bal">366.2万</td><td class="asset">717.2万</td></tr><tr class=""><td class="year">2043</td><td class="age">66岁</td><td class="age">27岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">360.4万</td><td class="bal">368.9万</td><td class="asset">729.3万</td></tr><tr class=""><td class="year">2044</td><td class="age">67岁</td><td class="age">28岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">371.3万</td><td class="bal">371.7万</td><td class="asset">743万</td></tr><tr class=""><td class="year">2045</td><td class="age">68岁</td><td class="age">29岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">425.9万</td><td class="bal">374.6万</td><td class="asset">800.5万</td></tr><tr class=""><td class="year">2046</td><td class="age">69岁</td><td class="age">30岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">436.6万</td><td class="bal">377.6万</td><td class="asset">814.2万</td></tr><tr class=""><td class="year">2047</td><td class="age">70岁</td><td class="age">31岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">448.2万</td><td class="bal">380.7万</td><td class="asset">828.9万</td></tr><tr class=""><td class="year">2048</td><td class="age">71岁</td><td class="age">32岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">460.7万</td><td class="bal">383.9万</td><td class="asset">844.6万</td></tr><tr class=""><td class="year">2049</td><td class="age">72岁</td><td class="age">33岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">476.2万</td><td class="bal">387.2万</td><td class="asset">863.4万</td></tr><tr class=""><td class="year">2050</td><td class="age">73岁</td><td class="age">34岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">491.8万</td><td class="bal">390.6万</td><td class="asset">882.4万</td></tr><tr class=""><td class="year">2051</td><td class="age">74岁</td><td class="age">35岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">510.9万</td><td class="bal">394.2万</td><td class="asset">905.1万</td></tr><tr class=""><td class="year">2052</td><td class="age">75岁</td><td class="age">36岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">531.4万</td><td class="bal">397.9万</td><td class="asset">929.3万</td></tr><tr class=""><td class="year">2053</td><td class="age">76岁</td><td class="age">37岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">553.2万</td><td class="bal">401.7万</td><td class="asset">954.9万</td></tr><tr class=""><td class="year">2054</td><td class="age">77岁</td><td class="age">38岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">577.5万</td><td class="bal">405.6万</td><td class="asset">983.1万</td></tr><tr class=""><td class="year">2055</td><td class="age">78岁</td><td class="age">39岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">630万</td><td class="bal">409.7万</td><td class="asset">1039.7万</td></tr><tr class=""><td class="year">2056</td><td class="age">79岁</td><td class="age">40岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">657.2万</td><td class="bal">413.9万</td><td class="asset">1071.1万</td></tr><tr class=""><td class="year">2057</td><td class="age">80岁</td><td class="age">41岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">686.3万</td><td class="bal">418.3万</td><td class="asset">1104.6万</td></tr><tr class=""><td class="year">2058</td><td class="age">81岁</td><td class="age">42岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">717.7万</td><td class="bal">422.8万</td><td class="asset">1140.5万</td></tr><tr class=""><td class="year">2059</td><td class="age">82岁</td><td class="age">43岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">747.3万</td><td class="bal">427.5万</td><td class="asset">1174.8万</td></tr><tr class=""><td class="year">2060</td><td class="age">83岁</td><td class="age">44岁</td><td class="take">20万</td><td class="take">10万</td><td class="tot">30万</td><td class="bal">775.9万</td><td class="bal">432.3万</td><td class="asset">1208.2万</td></tr></tbody></table>
+  <div class="advisor-footer">
+    <div class="brand">保单儿<span>微信：ciciyinlin</span></div>
+    <div class="disclaimer">数据来源：各保司官方计划书；太保精英版减保按比例份额法测算；非保证收益仅供参考。</div>
+  </div>
+  <div class="watermark-overlay"></div>
+  <div class="page-footer">
+    <span>养老现金流规划方案 · 三版对比演示</span>
+    <span>第 6 页 / 共 7 页</span>
+  </div>
+</div>
+
+<div class="page">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border)">
+    <div style="width:4px;height:24px;background:var(--accent);border-radius:2px"></div>
+    <div>
+      <div style="font-size:15px;font-weight:700;color:var(--navy);font-family:'Noto Serif SC',serif">方案三 · 完整逐年数据｜太保鑫安逸 + 太保精英版</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:1px">完整逐年数据 · 含年度提取额与账户余额</div>
+    </div>
+  </div>
+  <div class="detail-note">★ 绿色行为提款开始年（53岁），红色行为重要终止节点（港险78岁终止 / 太保92岁归零）。蓝色背景为太保独撑阶段。</div><div class="stage-lbl">阶段一：两产品联动期（2026–2055）</div><table class="det-table"><thead><tr><th style="text-align:left">年份</th><th>年龄</th><th>孩子年龄</th><th>港险提取</th><th>太保提取</th><th>年度合计</th><th>港险账户余额</th><th>太保账户余额</th></tr></thead><tbody><tr class=""><td class="year">2026</td><td class="age">49岁</td><td class="age">10岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td class="bal">32.2万</td><td class="bal">119.6万</td></tr><tr class=""><td class="year">2027</td><td class="age">50岁</td><td class="age">11岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td class="bal">93.9万</td><td class="bal">175.2万</td></tr><tr class=""><td class="year">2028</td><td class="age">51岁</td><td class="age">12岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td class="bal">196.1万</td><td class="bal">231.9万</td></tr><tr class=""><td class="year">2029</td><td class="age">52岁</td><td class="age">13岁</td><td class="zero">—</td><td class="zero">—</td><td class="zero">—</td><td class="bal">219.5万</td><td class="bal">290.2万</td></tr><tr class="start-row"><td class="year">2030</td><td class="age">53岁</td><td class="age">14岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">226.4万</td><td class="bal">338万</td></tr><tr class=""><td class="year">2031</td><td class="age">54岁</td><td class="age">15岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">259.9万</td><td class="bal">337.7万</td></tr><tr class=""><td class="year">2032</td><td class="age">55岁</td><td class="age">16岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">261.9万</td><td class="bal">337.4万</td></tr><tr class=""><td class="year">2033</td><td class="age">56岁</td><td class="age">17岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">262.6万</td><td class="bal">337.1万</td></tr><tr class=""><td class="year">2034</td><td class="age">57岁</td><td class="age">18岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">262.1万</td><td class="bal">336.8万</td></tr><tr class=""><td class="year">2035</td><td class="age">58岁</td><td class="age">19岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">260.5万</td><td class="bal">336.5万</td></tr><tr class=""><td class="year">2036</td><td class="age">59岁</td><td class="age">20岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">253.2万</td><td class="bal">336.2万</td></tr><tr class=""><td class="year">2037</td><td class="age">60岁</td><td class="age">21岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">243.7万</td><td class="bal">335.9万</td></tr><tr class=""><td class="year">2038</td><td class="age">61岁</td><td class="age">22岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">233.9万</td><td class="bal">335.6万</td></tr><tr class=""><td class="year">2039</td><td class="age">62岁</td><td class="age">23岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">224.0万</td><td class="bal">335.2万</td></tr><tr class=""><td class="year">2040</td><td class="age">63岁</td><td class="age">24岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">213.4万</td><td class="bal">334.8万</td></tr><tr class=""><td class="year">2041</td><td class="age">64岁</td><td class="age">25岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">202.9万</td><td class="bal">334.4万</td></tr><tr class=""><td class="year">2042</td><td class="age">65岁</td><td class="age">26岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">192.1万</td><td class="bal">334万</td></tr><tr class=""><td class="year">2043</td><td class="age">66岁</td><td class="age">27岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">181.0万</td><td class="bal">333.6万</td></tr><tr class=""><td class="year">2044</td><td class="age">67岁</td><td class="age">28岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">169.5万</td><td class="bal">333.2万</td></tr><tr class=""><td class="year">2045</td><td class="age">68岁</td><td class="age">29岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">157.7万</td><td class="bal">332.8万</td></tr><tr class=""><td class="year">2046</td><td class="age">69岁</td><td class="age">30岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">145.6万</td><td class="bal">332.3万</td></tr><tr class=""><td class="year">2047</td><td class="age">70岁</td><td class="age">31岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">133.0万</td><td class="bal">331.8万</td></tr><tr class=""><td class="year">2048</td><td class="age">71岁</td><td class="age">32岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">120.0万</td><td class="bal">331.3万</td></tr><tr class=""><td class="year">2049</td><td class="age">72岁</td><td class="age">33岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">106.6万</td><td class="bal">330.8万</td></tr><tr class=""><td class="year">2050</td><td class="age">73岁</td><td class="age">34岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">92.7万</td><td class="bal">330.3万</td></tr><tr class=""><td class="year">2051</td><td class="age">74岁</td><td class="age">35岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">78.4万</td><td class="bal">329.8万</td></tr><tr class=""><td class="year">2052</td><td class="age">75岁</td><td class="age">36岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">63.4万</td><td class="bal">329.2万</td></tr><tr class=""><td class="year">2053</td><td class="age">76岁</td><td class="age">37岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">48.0万</td><td class="bal">328.6万</td></tr><tr class=""><td class="year">2054</td><td class="age">77岁</td><td class="age">38岁</td><td class="take">18万</td><td class="take">12万</td><td class="tot">30万</td><td class="bal">31.9万</td><td class="bal">328万</td></tr><tr class="end-row"><td class="year">2055</td><td class="age">78岁</td><td class="age">39岁</td><td class="take">18万+15.2万</td><td class="take">12万</td><td class="tot">45.2万</td><td class="bal-end">0（终止）</td><td class="bal">327.4万</td></tr></tbody></table><div class="stage-lbl" style="margin-top:14px">阶段二：太保独撑期（2056–2069）</div><table class="det-table"><thead><tr><th style="text-align:left">年份</th><th>年龄</th><th>太保年</th><th>港险</th><th>太保提取</th><th>年度合计</th><th>太保账户余额</th></tr></thead><tbody><tr class="phase2"><td class="year">2056</td><td class="age">79岁</td><td class="age">Y34</td><td class="zero">—</td><td class="take">30万</td><td class="tot">30万</td><td class="bal">308.8万</td></tr><tr class="phase2"><td class="year">2057</td><td class="age">80岁</td><td class="age">Y35</td><td class="zero">—</td><td class="take">30万</td><td class="tot">30万</td><td class="bal">289.5万</td></tr><tr class="phase2"><td class="year">2058</td><td class="age">81岁</td><td class="age">Y36</td><td class="zero">—</td><td class="take">30万</td><td class="tot">30万</td><td class="bal">269.5万</td></tr><tr class="phase2"><td class="year">2059</td><td class="age">82岁</td><td class="age">Y37</td><td class="zero">—</td><td class="take">30万</td><td class="tot">30万</td><td class="bal">248.9万</td></tr><tr class="phase2"><td class="year">2060</td><td class="age">83岁</td><td class="age">Y38</td><td class="zero">—</td><td class="take">30万</td><td class="tot">30万</td><td class="bal">227.5万</td></tr><tr class="phase2"><td class="year">2061</td><td class="age">84岁</td><td class="age">Y39</td><td class="zero">—</td><td class="take">30万</td><td class="tot">30万</td><td class="bal">205.4万</td></tr><tr class="phase2"><td class="year">2062</td><td class="age">85岁</td><td class="age">Y40</td><td class="zero">—</td><td class="take">30万</td><td class="tot">30万</td><td class="bal">182.5万</td></tr><tr class="phase2"><td class="year">2063</td><td class="age">86岁</td><td class="age">Y41</td><td class="zero">—</td><td class="take">30万</td><td class="tot">30万</td><td class="bal">158.8万</td></tr><tr class="phase2"><td class="year">2064</td><td class="age">87岁</td><td class="age">Y42</td><td class="zero">—</td><td class="take">30万</td><td class="tot">30万</td><td class="bal">134.3万</td></tr><tr class="phase2"><td class="year">2065</td><td class="age">88岁</td><td class="age">Y43</td><td class="zero">—</td><td class="take">30万</td><td class="tot">30万</td><td class="bal">109万</td></tr><tr class="phase2"><td class="year">2066</td><td class="age">89岁</td><td class="age">Y44</td><td class="zero">—</td><td class="take">30万</td><td class="tot">30万</td><td class="bal">82.8万</td></tr><tr class="phase2"><td class="year">2067</td><td class="age">90岁</td><td class="age">Y45</td><td class="zero">—</td><td class="take">30万</td><td class="tot">30万</td><td class="bal">55.7万</td></tr><tr class="phase2"><td class="year">2068</td><td class="age">91岁</td><td class="age">Y46</td><td class="zero">—</td><td class="take">30万</td><td class="tot">30万</td><td class="bal">27.6万</td></tr><tr class="end-row"><td class="year">2069</td><td class="age">92岁</td><td class="age">Y47</td><td class="zero">—</td><td class="take">28.6万</td><td class="tot">28.6万</td><td class="bal-end">0万</td></tr></tbody></table>
+  <div class="advisor-footer">
+    <div class="brand">保单儿<span>微信：ciciyinlin</span></div>
+    <div class="disclaimer">数据来源：各保司官方计划书；太保精英版减保按比例份额法测算；非保证收益仅供参考。</div>
+  </div>
+  <div class="watermark-overlay"></div>
+  <div class="page-footer">
+    <span>养老现金流规划方案 · 三版对比演示</span>
+    <span>第 7 页 / 共 7 页</span>
+  </div>
+</div>
+</body>
+</html>
